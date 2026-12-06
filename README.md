@@ -1,24 +1,4 @@
-# Function-Space Temporal Self-Distillation
 
-<div align="center">
-  <p><strong><a href="https://aryan-das.netlify.app/">Aryan Das</a>*, <a href="https://iitk.ac.in/arnab-bhattacharya">Arnab Bhattacharya</a>, <a href="https://scholar.google.com/citations?user=7x6GZ1EAAAAJ&hl=en">Vinay Kumar Verma</a>*</strong></p>
-  <p>Indian Institute of Technology Kanpur, India</p>
-  <p><em>* Equal contribution</em></p>
-</div>
-
-<div align="center">
-  <a href="https://arxiv.org/abs/2610.19687">
-    <img src="https://img.shields.io/badge/arXiv-2610.19687-b31b1b.svg?style=for-the-badge" alt="arXiv Paper">
-  </a>
-</div>
-
-<div align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB.svg?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/PyTorch-2.9-EE4C2C.svg?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
-  <img src="https://img.shields.io/badge/vLLM-0.12-30A2FF.svg?style=flat-square" alt="vLLM">
-  <img src="https://img.shields.io/badge/DeepSpeed-ZeRO--1-0A66C2.svg?style=flat-square" alt="DeepSpeed">
-  <img src="https://img.shields.io/badge/Task-RLVR_Self--Distillation-blue.svg?style=flat-square" alt="Task">
-</div>
 
 ---
 
