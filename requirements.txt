@@ -1,0 +1,13 @@
+# Pinned runtime for FTSD (Python 3.12, CUDA 12.8 wheels; x86_64 and aarch64/GH200).
+# Installed by env_preparation.sh. deepspeed is installed in a second pass (it needs
+# torch at build time), and flash-attn is optional (INSTALL_FLASH_ATTN=1).
+torch==2.9.0
+vllm==0.12.0
+transformers==4.57.6
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub==0.36.2
+numpy==2.2.6
+hjson==3.1.0
+ninja
+setuptools<80          # provides the distutils shim DeepSpeed imports on Python 3.12
