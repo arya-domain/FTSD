@@ -71,9 +71,7 @@ from common import (
 
 
 # ---------------------------------------------------------------------------
-# Eval subprocess. Generation caps are tool-use-sized (a correct answer is <200 tok);
-# a larger cap only inflates the ~1% degenerate looping generations into multi-minute
-# stalls in this co-resident vLLM subprocess (see run_repro_30 post-mortem).
+# Eval subprocess: vLLM avg@n validation of a saved checkpoint, co-resident with training.
 # ---------------------------------------------------------------------------
 
 def run_eval_subprocess(
@@ -85,9 +83,9 @@ def run_eval_subprocess(
     gpu_memory_utilization: float = 0.28,
     temperature: float = 0.6,
     top_p: float = 0.95,
-    max_tokens: int | None = 512,
+    max_tokens: int | None = 8192,
     seed: int = 42,
-    eval_max_model_len: int = 4096,
+    eval_max_model_len: int = 10240,
 ) -> dict[str, Any]:
     base_cmd = [
         sys.executable,
@@ -463,15 +461,12 @@ def parse_args():
     p.add_argument("--deepspeed", default=str(Path(__file__).resolve().parent / "ds_zero1.json"))
     p.add_argument("--global-batch-size", type=int, default=32)
     p.add_argument("--rollouts", type=int, default=8)
-    # Prompt/reprompt ceilings follow the SDPO reference (prompts are short, so this is
-    # harmless). Generation caps are kept task-sized: a correct answer is <200 tok, and an 8192 response cap
-    # turns the ~1% of degenerate looping generations into multi-minute stalls (training
-    # .generate() and, worse, the co-resident vLLM eval -- see run_repro_30 post-mortem).
-    p.add_argument("--max-rollout-tokens", type=int, default=1024)   # training rollout cap
+    # Token lengths follow the paper: prompt 2048, teacher reprompt 10240, response 8192.
+    p.add_argument("--max-rollout-tokens", type=int, default=8192)   # training rollout cap
     p.add_argument("--max-prompt-tokens", type=int, default=2048)    # SDPO reference: data.max_prompt_length
     p.add_argument("--max-reprompt-tokens", type=int, default=10240) # SDPO reference: max_reprompt_len
-    p.add_argument("--val-max-tokens", type=int, default=512)        # eval generation cap (decoupled from rollout cap)
-    p.add_argument("--eval-max-model-len", type=int, default=4096)   # eval vLLM context (2048 prompt + 512 gen + margin)
+    p.add_argument("--val-max-tokens", type=int, default=8192)       # eval generation cap
+    p.add_argument("--eval-max-model-len", type=int, default=10240)  # eval vLLM context (2048 prompt + 8192 response)
     p.add_argument("--rollout-chunk", type=int, default=2,
                    help="generate rollouts for this many problems per .generate() call (0 = whole local batch); "
                         "bounds HF-generate KV memory / caps the cost of a single runaway rollout")

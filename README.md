@@ -173,7 +173,7 @@ Use `GPUS=4,5,6,7` to choose physical devices. On H100, lower `EVAL_GPU_MEM` or 
 | Setting | Value | Setting | Value |
 | :--- | :--- | :--- | :--- |
 | Problems × rollouts / step | 32 × 8 | Optimizer | AdamW, lr 1e-5, wd 0.01, clip 1.0 |
-| Max rollout / prompt tokens | 1024 / 2048 | LR schedule | warmup 10, cosine to 1e-6 over 200 steps |
+| Max response / prompt tokens | 8192 / 2048 | LR schedule | warmup 10, cosine to 1e-6 over 200 steps |
 | K_cur (top-K + tail) | 100 | Precision | bf16 compute, fp32 master weights |
 | JSD α | 0.5 | K_temp | 32 |
 | γ / λ_neg | 0.5 / 0.1 | τ_succ, refresh H | 0.5, 4 |

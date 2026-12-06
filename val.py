@@ -50,7 +50,7 @@ def evaluate(
     seed: int = 42,
     tensor_parallel_size: int = 1,
     gpu_memory_utilization: float = 0.85,
-    max_model_len: int = 4096,
+    max_model_len: int = 10240,
     batch_size: int = 4,
     num_shards: int = 1,
     shard_id: int = 0,
@@ -69,7 +69,7 @@ def evaluate(
 
     kind = examples[0]["kind"]
     if max_tokens is None:
-        max_tokens = 512 if kind == "tooluse" else 1024
+        max_tokens = 8192
 
     args = argparse.Namespace(
         kind=kind,
@@ -220,7 +220,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temperature", type=float, default=0.6)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--max-tokens", type=int, default=None)
-    parser.add_argument("--max-model-len", type=int, default=4096)
+    parser.add_argument("--max-model-len", type=int, default=10240)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--tensor-parallel-size", type=int, default=1)
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.85)

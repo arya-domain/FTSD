@@ -70,18 +70,16 @@ VAL_TOP_P=${VAL_TOP_P:-0.95}
 BASE_PORT=${BASE_PORT:-29840}      # each combination gets its own port
 
 # ---------------------------------------------------------------------------
-# Token lengths. Prompt/reprompt ceilings follow the SDPO reference. Generation
-# caps are kept task-sized: an 8192 response cap turns the rare non-terminating
-# generation into a multi-minute stall in both rollouts and the co-resident eval.
+# Token lengths (paper Table 5): prompt 2048, teacher reprompt 10240, response 8192
+# for both training rollouts and validation. The vLLM context holds prompt + response.
 # ---------------------------------------------------------------------------
 MAX_PROMPT_TOKENS=${MAX_PROMPT_TOKENS:-2048}
-MAX_ROLLOUT_TOKENS=${MAX_ROLLOUT_TOKENS:-1024}
+MAX_ROLLOUT_TOKENS=${MAX_ROLLOUT_TOKENS:-8192}
 MAX_REPROMPT_TOKENS=${MAX_REPROMPT_TOKENS:-10240}
-EVAL_MAX_MODEL_LEN=${EVAL_MAX_MODEL_LEN:-4096}
+EVAL_MAX_MODEL_LEN=${EVAL_MAX_MODEL_LEN:-10240}
 ROLLOUT_CHUNK=${ROLLOUT_CHUNK:-2}
-# Tool-use answers are short; multiple-choice tasks need room for a reasoning trace.
-VAL_MAX_TOKENS_TOOLUSE=${VAL_MAX_TOKENS_TOOLUSE:-512}
-VAL_MAX_TOKENS_MCQ=${VAL_MAX_TOKENS_MCQ:-1024}
+VAL_MAX_TOKENS_TOOLUSE=${VAL_MAX_TOKENS_TOOLUSE:-8192}
+VAL_MAX_TOKENS_MCQ=${VAL_MAX_TOKENS_MCQ:-8192}
 
 # ---------------------------------------------------------------------------
 # Objective:  L = (1-rho)*(L_cur + lambda_neg*L_neg) + rho*L_temp + lambda_ce*L_ce
