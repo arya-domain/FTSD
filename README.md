@@ -19,8 +19,6 @@
   <img src="https://img.shields.io/badge/DeepSpeed-ZeRO--1-0A66C2.svg?style=flat-square" alt="DeepSpeed">
   <img src="https://img.shields.io/badge/Task-RLVR_Self--Distillation-blue.svg?style=flat-square" alt="Task">
 </div>
-
-
 ---
 
 Official repository for **"Function-Space Temporal Self-Distillation"**.
